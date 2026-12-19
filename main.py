@@ -1,4 +1,3 @@
-"""Графический интерфейс редактора (tkinter)."""
 import tkinter as tk
 from tkinter import simpledialog, messagebox, filedialog, ttk
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
@@ -8,8 +7,6 @@ from scene import Scene
 
 
 class MultiInputDialog(simpledialog.Dialog):
-    """Диалог с несколькими полями ввода (все значения вводятся сразу)."""
-
     def __init__(self, parent, title, fields):
         self.fields = fields  # список (label, default)
         super().__init__(parent, title)
@@ -43,7 +40,6 @@ class MultiInputDialog(simpledialog.Dialog):
 
 
 class PolyhedronDialog(simpledialog.Dialog):
-    """Выбор типа многогранника и размера / числа сторон."""
     SHAPES = ['Куб', 'Тетраэдр', 'Пирамида']
 
     def body(self, master):
@@ -125,7 +121,7 @@ class App:
 
         self.draw()
 
-    # ---------- отрисовка ----------
+    # отрисовка
     def draw(self):
         roll, elev, azim = (self.rot[0].get(),
                             self.rot[1].get(),
@@ -133,7 +129,7 @@ class App:
         r.render(self.scene, self.ax, elev, azim, roll)
         self.canvas.draw()
 
-    # ---------- безопасный запуск ----------
+    # безопасный запуск
     def safe(self, func):
         try:
             if func() is not False:
@@ -141,7 +137,7 @@ class App:
         except Exception as e:
             messagebox.showerror("Ошибка", str(e))
 
-    # ---------- UI-обёртки ----------
+    # UI-обёртки
     def ui_add_point(self):       self.safe(self._add_point)
     def ui_add_segment(self):     self.safe(self._add_segment)
     def ui_plane_3pts(self):      self.safe(self._plane_3pts)
@@ -154,7 +150,7 @@ class App:
     def ui_save(self):            self.safe(self._save)
     def ui_load(self):            self.safe(self._load)
 
-    # ---------- операции (все поля в одном окне) ----------
+    # операции (все поля в одном окне)
     def _add_point(self):
         dlg = MultiInputDialog(self.root, "Новая точка", [
             ("X:", 0.0), ("Y:", 0.0), ("Z:", 0.0)])

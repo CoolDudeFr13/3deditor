@@ -1,8 +1,3 @@
-"""Отрисовка сцены в matplotlib.
-
-Вращение сцены выполняется через view_init(elev, azim, roll) — это
-поворачивает и данные, и координатную сетку/оси. Матрица R не используется.
-"""
 import numpy as np
 from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 import geometry as g
