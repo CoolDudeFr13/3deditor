@@ -1,0 +1,9 @@
+# Демо: куб, диагональная плоскость, сечение, сохранение
+add_cube
+add_point 0 0 0
+add_point 1 0 0
+add_point 0 1 0
+add_plane_3pts 8 9 10
+add_section 0 0
+move_point 0 -2 -2 -2
+save demo_scene.json
