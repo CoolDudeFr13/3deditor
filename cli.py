@@ -1,4 +1,3 @@
-"""Консольный интерфейс: --help, пакетный режим, рендер в PNG."""
 import argparse
 import sys
 import traceback
