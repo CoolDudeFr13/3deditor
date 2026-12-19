@@ -17,7 +17,7 @@ def render(scene, ax, elev=30, azim=-60, roll=0):
 
     n_pts = len(scene.points)
 
-    # Многогранники: непрозрачные белые грани → скрывают задние рёбра
+    # Многогранники: непрозрачные белые грани - скрывают задние рёбра
     for ph in scene.polyhedra:
         if not all(i < n_pts for i in ph['vertex_indices']):
             continue
